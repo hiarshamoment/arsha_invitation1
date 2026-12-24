@@ -2,15 +2,14 @@
  * =====================================================================
  *  APP.JS — LOGIKA INTERAKTIF UNDANGAN ONLINE
  * =====================================================================
- *  Fitur utama:
  *  1. Render otomatis seluruh konten dari js/config.js
  *  2. Baca parameter URL ?to=Nama+Tamu untuk personalisasi undangan
  *  3. Animasi buka undangan + kelopak bunga kamboja jatuh
  *  4. Hitung mundur (countdown) real-time + link Google Calendar
  *  5. Galeri lightbox modal
  *  6. Salin nomor rekening / alamat kado + toast notifikasi
- *  7. Form RSVP & ucapan tersimpan di localStorage (siap dihubungkan ke API)
- *  8. Kontrol musik latar (file .mp3 atau fallback melodi halus)
+ *  7. Form RSVP & ucapan tersimpan di localStorage
+ *  8. Kontrol musik latar
  * =====================================================================
  */
 
@@ -20,7 +19,6 @@
   const cfg = window.INVITATION_CONFIG || INVITATION_CONFIG;
   const STORAGE_KEY = "undangan_bali_wishes_v1";
 
-  // Helper DOM
   const $ = (id) => document.getElementById(id);
 
   function escapeHTML(str) {
@@ -41,18 +39,17 @@
     toastTimer = setTimeout(() => toast.classList.remove("is-show"), 2600);
   }
 
-  // -------------------------------------------------------------------
   // 1. RENDER KONTEN DARI CONFIG.JS
-  // -------------------------------------------------------------------
   function populateContent() {
     document.title = cfg.meta.pageTitle;
 
-    // Cover
+    // Cover: The Wedding Of / Nama / Tanggal / Kepada Yth. / Box Tamu / Tombol
     $("coverLabel").textContent = cfg.meta.coverLabel;
+    $("coverDate").textContent = cfg.meta.coverDate;
     $("coverGuestGreeting").textContent = cfg.meta.guestGreeting;
     $("openBtnLabel").textContent = cfg.meta.buttonLabel;
-    $("scrollHintText").textContent = cfg.meta.scrollHint;
 
+    // Nama tamu dari URL, contoh: ?to=Bapak+Ketut+Suardana
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get("to");
     if (guestParam && guestParam.trim() !== "") {
@@ -60,7 +57,7 @@
       $("coverGuestName").textContent = cleanName;
       $("rsvpName").value = cleanName;
     } else {
-      $("coverGuestName").textContent = "";
+      $("coverGuestName").textContent = cfg.meta.defaultGuestName;
     }
 
     $("coverHeroPhoto").src = cfg.couple.heroPhoto;
@@ -79,7 +76,7 @@
     $("quoteTranslation").textContent = cfg.opening.quoteTranslation;
     $("quoteSource").textContent = cfg.opening.quoteSource;
 
-    // Mempelai
+    // Mempelai Pria
     const g = cfg.couple.groom;
     $("groomPhoto").src = g.photo;
     $("groomPhoto").alt = g.fullName;
@@ -90,6 +87,7 @@
     $("groomInstagram").href = `https://instagram.com/${g.instagram}`;
     $("groomIgHandle").textContent = `@${g.instagram}`;
 
+    // Mempelai Wanita
     const b = cfg.couple.bride;
     $("bridePhoto").src = b.photo;
     $("bridePhoto").alt = b.fullName;
@@ -208,9 +206,7 @@
     $("footerCredit").textContent = cfg.closing.footerCredit;
   }
 
-  // -------------------------------------------------------------------
   // 2. BUKA UNDANGAN + KELOPAK BUNGA
-  // -------------------------------------------------------------------
   function spawnPetals(count = 14) {
     const layer = $("petalsLayer");
     layer.innerHTML = "";
@@ -253,9 +249,7 @@
     openBtn.addEventListener("click", openInvitation);
   }
 
-  // -------------------------------------------------------------------
-  // 3. MUSIK LATAR (.mp3 dari config.js)
-  // -------------------------------------------------------------------
+  // 3. MUSIK LATAR
   let isPlaying = false;
   function updateMusicUI() {
     const btn = $("musicBtn");
@@ -306,9 +300,7 @@
     });
   }
 
-  // -------------------------------------------------------------------
-  // 4. COUNTDOWN TIMER REAL-TIME
-  // -------------------------------------------------------------------
+  // 4. COUNTDOWN
   function setupCountdown() {
     const targetTime = new Date(cfg.countdown.targetDateISO).getTime();
     const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
@@ -337,9 +329,7 @@
     setInterval(tick, 1000);
   }
 
-  // -------------------------------------------------------------------
   // 5. COPY TO CLIPBOARD
-  // -------------------------------------------------------------------
   function setupCopyButtons() {
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-copy]");
@@ -372,9 +362,7 @@
     ta.remove();
   }
 
-  // -------------------------------------------------------------------
   // 6. LIGHTBOX GALERI
-  // -------------------------------------------------------------------
   function setupLightbox() {
     const lightbox = $("lightbox");
     const img = $("lightboxImg");
@@ -402,9 +390,7 @@
     });
   }
 
-  // -------------------------------------------------------------------
-  // 7. RSVP & UCAPAN DOA (localStorage — siap disambung ke backend)
-  // -------------------------------------------------------------------
+  // 7. RSVP & UCAPAN
   function loadWishes() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -469,9 +455,7 @@
     });
   }
 
-  // -------------------------------------------------------------------
-  // 8. SCROLL REVEAL & ACTIVE NAV HIGHLIGHT
-  // -------------------------------------------------------------------
+  // 8. SCROLL REVEAL & ACTIVE NAV
   let revealObserver = null;
   function triggerScrollReveal() {
     const els = document.querySelectorAll(".reveal");
@@ -519,9 +503,7 @@
     });
   }
 
-  // -------------------------------------------------------------------
   // INISIALISASI
-  // -------------------------------------------------------------------
   populateContent();
   setupCoverOpen();
   setupMusicToggle();
