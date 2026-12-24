@@ -17,18 +17,19 @@
 const INVITATION_CONFIG = {
   // Pengaturan Umum & Meta
   meta: {
-    pageTitle: "The Wedding Of Made & Ni Luh",
+    pageTitle: "The Wedding Of Made & NiLuh",
     coverLabel: "The Wedding Of",
+    coverDate: "16 Mei 2027",
     guestGreeting: "Kepada Yth.",
-    defaultGuestName: "Bapak / Ibu / Saudara/i",
+    defaultGuestName: "Tamu Undangan",
     buttonLabel: "Buka Undangan",
     scrollHint: "Gulir ke bawah",
-    hashtag: "#MadeNiLuhCelamanya",
+    hashtag: "#MadeNiLuhSelamanya",
   },
 
   // Data Mempelai
   couple: {
-    nicknameOrder: ["Made", "Niluh"], // [Nama panggilan pria/pertama, Nama panggilan wanita/kedua]
+    nicknameOrder: ["Made", "NiLuh"],
     groom: {
       nickname: "Made",
       fullName: "Made, S.M.",
@@ -41,7 +42,7 @@ const INVITATION_CONFIG = {
       photo: "assets/images/groom.jpg",
     },
     bride: {
-      nickname: "NI luh",
+      nickname: "NiLuh",
       fullName: "Ni Luh, ST. Par.",
       childOrder: "Putri dari",
       parentsShort: "Putri dari Bapak I Wayan & Ibu Ni Luh",
@@ -70,11 +71,11 @@ const INVITATION_CONFIG = {
   countdown: {
     targetDateISO: "2027-05-16T09:00:00+08:00",
     displayDate: "Minggu, 16 Mei 2027",
-    calendarTitle: "Pernikahan Made & Ni Luh",
+    calendarTitle: "Pernikahan Made & NiLuh",
     calendarDetails: "Undangan Pernikahan Made S.M. & Ni Luh ST.Par",
     calendarLocation: "Desa Tamblang, Buleleng, Bali",
-    calendarStartUTC: "20270516T010000Z", // 09:00 WITA = 01:00 UTC
-    calendarEndUTC: "20270516T010000ZZ",   // 17:00 WITA = 09:00 UTC
+    calendarStartUTC: "20270516T010000Z",
+    calendarEndUTC: "20270516T090000Z",
   },
 
   // Rangkaian Acara
@@ -82,7 +83,7 @@ const INVITATION_CONFIG = {
     {
       title: "Upacara Pawiwahan",
       day: "Minggu",
-      date: "20",
+      date: "16",
       monthYear: "Mei 2027",
       time: "09.00 – 11.30 WITA",
       venue: "Kediaman Mempelai Pria",
@@ -131,7 +132,7 @@ const INVITATION_CONFIG = {
 
   // Galeri Foto
   gallery: [
-    { src: "assets/images/couple-hero.jpg", caption: "Pawiwahan Made & Ni Luh" },
+    { src: "assets/images/couple-hero.jpg", caption: "Pawiwahan Made & NiLuh" },
     { src: "assets/images/gallery-1.jpg", caption: "Langkah Bersama di Buleleng" },
     { src: "assets/images/groom.jpg", caption: "Made, S.M." },
     { src: "assets/images/bride.jpg", caption: "Ni Luh, ST.Par." },
@@ -154,27 +155,24 @@ const INVITATION_CONFIG = {
       },
     ],
     shipping: {
-      recipient: "Made & Niluh",
+      recipient: "Made & NiLuh",
       phone: "0812-3456-7890",
       address: "Desa Tamblang, Buleleng",
     },
   },
 
-  // Ucapan Awal (Dummy preview sebelum tamu mengisi form)
-  initialWishes: [ ],
+  initialWishes: [],
 
   // Penutup
   closing: {
     thankYou:
       "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.",
     farewellGreeting: "Om Shanti, Shanti, Shanti, Om",
-    signatureNames: "Made & Ni Luh",
+    signatureNames: "Made & NiLuh",
     footerCredit: "Digital Adat Bali • @arshamoment.id",
   },
 
-  // Musik Latar (Opsional)
-  // Taruh file .mp3 di assets/audio/musik.mp3 lalu isi path-nya di bawah.
-  // Jika kosong (""), tombol musik tetap siap dipakai saat file ditambahkan (dengan nada lembut synth fallback).
+  // Musik Latar
   music: {
     enabled: true,
     audioSrc: "assets/audio/Ratihkamajaya.mp3",
