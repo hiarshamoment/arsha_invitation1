@@ -17,6 +17,36 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- Box Nama Tamu di Cover -->
+  <style>
+    .cover-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin: 4px 0 0;
+      text-align: center;
+    }
+    .guest-box {
+      max-width: 300px;
+      margin: 22px auto 20px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid #c9a45c;
+      border-radius: 16px;
+      text-align: center;
+    }
+    .guest-label { font-size: 13px; letter-spacing: 1px; margin: 0; }
+    .guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e4634;
+      margin: 8px 0 4px;
+      word-break: break-word;
+    }
+    .guest-note { font-size: 10px; font-style: italic; opacity: 0.7; margin: 0; }
+  </style>
 </head>
 <body class="is-locked">
   <!-- Layer Kelopak Bunga Kamboja Jatuh -->
@@ -26,14 +56,13 @@
   <div class="frame-outer-border" aria-hidden="true"></div>
 
   <!-- =================================================================
-       1. COVER SCREEN (Tampilan Depan Sesuai Referensi)
+       1. COVER SCREEN
        ================================================================= -->
   <section class="cover-screen" id="coverScreen" aria-label="Halaman Pembuka Undangan">
     <div class="cover-border-frame" aria-hidden="true"></div>
     <div class="side-lace side-lace--left" aria-hidden="true"></div>
     <div class="side-lace side-lace--right" aria-hidden="true"></div>
 
-    <!-- Ornamen Filigree Sudut Atas Kiri & Kanan (SVG Emas) -->
     <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
       <path d="M6 6 H68 C52 14 40 20 34 34 C20 40 14 52 6 68 Z" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
       <path d="M8 8 C28 8 36 16 44 26 C32 24 22 32 24 44 C14 36 8 28 8 8 Z" fill="currentColor" opacity="0.28"/>
@@ -58,9 +87,7 @@
     </svg>
 
     <div class="cover-inner">
-      <!-- Bagian Foto Mempelai dalam Bingkai Arch Bali -->
       <div class="cover-hero">
-        <!-- Mahkota / Ukiran Bali di Puncak Arch -->
         <svg class="arch-crest" viewBox="0 0 140 52" fill="none" aria-hidden="true">
           <path d="M70 4 C76 14 82 22 92 24 C84 28 79 34 78 42 C74 37 72 34 70 30 C68 34 66 37 62 42 C61 34 56 28 48 24 C58 22 64 14 70 4 Z" fill="currentColor" opacity="0.92"/>
           <path d="M70 10 C74 18 78 24 84 26 C78 29 74 34 70 39 C66 34 62 29 56 26 C62 24 66 18 70 10 Z" fill="#faf3e6" opacity="0.55"/>
@@ -76,21 +103,16 @@
           <div class="arch-photo-inner">
             <img id="coverHeroPhoto" src="assets/images/couple-hero.jpg" alt="Foto Mempelai" />
           </div>
-
-          <!-- Bunga Kamboja & Kain Poleng Kiri Kanan -->
           <img class="floral-side floral-side--left" src="assets/images/floral-cluster-left.png" alt="" aria-hidden="true" />
           <img class="floral-side floral-side--right" src="assets/images/floral-cluster-left.png" alt="" aria-hidden="true" />
         </div>
 
-        <!-- Lengkungan Emas Transisi ke Area Teks -->
         <div class="arch-bottom-curve" aria-hidden="true"></div>
       </div>
 
-      <!-- Area Teks Utama Cover -->
+      <!-- Area Teks Utama Cover (sudah dirapikan) -->
       <div class="cover-content">
         <p class="cover-subtitle" id="coverLabel">The Wedding Of</p>
-        <p class="cover-guest-label" id="coverGuestGreeting">Kepada Yth.</p>
-        <p class="cover-guest-name" id="coverGuestName"></p>
 
         <h1 class="cover-couple-script" aria-label="Nama Pasangan Mempelai">
           <span class="cover-name-first" id="coverNickFirst">Made</span>
@@ -98,18 +120,24 @@
           <span class="cover-name-second" id="coverNickSecond">Iluh</span>
         </h1>
 
-        <div class="cover-fullname-block">
-          <span class="cover-fullname" id="coverGroomFull">Made S.M</span>
-          <span class="cover-fullname-amp">&amp;</span>
-          <span class="cover-fullname" id="coverBrideFull">Ni Luh ST.Par</span>
+        <!-- Ganti tanggal ini sesuai acara -->
+        <p class="cover-date">Sabtu, 12 Desember 2026</p>
+
+        <!-- Box Nama Tamu -->
+        <div class="guest-box">
+          <p class="guest-label" id="coverGuestGreeting">Kepada Yth.</p>
+          <p class="guest-label">Bapak/Ibu/Saudara/i</p>
+          <p class="guest-name" id="coverGuestName">Tamu Undangan</p>
+          <p class="guest-note">Mohon maaf apabila terdapat kesalahan penulisan nama/gelar</p>
         </div>
 
-        <p class="cover-parents" id="coverParents">
-          Putra dari Bapak I Ketut &amp; Ibu Ni Luh<br />
-          Putri dari Bapak I Wayan &amp; Ibu Ni Luh
-        </p>
+        <!-- Disembunyikan agar app.js tidak error, nama lengkap & orang tua tampil di section Mempelai -->
+        <div style="display:none" aria-hidden="true">
+          <span id="coverGroomFull"></span>
+          <span id="coverBrideFull"></span>
+          <p id="coverParents"></p>
+        </div>
 
-        <!-- Tombol Ornate "Buka Undangan" -->
         <button type="button" class="btn-ornate" id="openInvitationBtn">
           <svg class="btn-ornate__cap" viewBox="0 0 18 36" fill="none" aria-hidden="true">
             <path d="M18 4 C10 4 8 11 4 18 C8 25 10 32 18 32" stroke="currentColor" stroke-width="1.6"/>
@@ -130,17 +158,8 @@
           </svg>
         </button>
       </div>
-
-      <!-- Scroll Hint Bawah -->
-      <div class="cover-scroll-hint" id="coverScrollHint">
-        <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 9l6 6 6-6"/>
-        </svg>
-        <span id="scrollHintText">Gulir ke bawah</span>
-      </div>
     </div>
 
-    <!-- Bunga Kamboja Sudut Bawah -->
     <img class="floral-corner floral-corner--left" src="assets/images/floral-corner.png" alt="" aria-hidden="true" />
     <img class="floral-corner floral-corner--right" src="assets/images/floral-corner.png" alt="" aria-hidden="true" />
     <div class="cover-bottom-bar" aria-hidden="true"></div>
@@ -152,7 +171,6 @@
   <div class="app-shell">
     <main class="main-content" id="mainContent">
 
-      <!-- SECTION: Opening & Kutipan Suci -->
       <section class="section" id="opening">
         <div class="reveal">
           <p class="opening-greeting" id="openingGreeting">Om Swastyastu</p>
@@ -163,7 +181,6 @@
           </div>
           <p class="section-subtitle" id="openingIntroText"></p>
         </div>
-
         <div class="lux-card quote-box reveal reveal-delay-1">
           <p class="quote-text" id="quoteText"></p>
           <p class="quote-translation" id="quoteTranslation"></p>
@@ -171,7 +188,6 @@
         </div>
       </section>
 
-      <!-- SECTION: Profil Mempelai -->
       <section class="section" id="mempelai">
         <div class="reveal">
           <p class="section-badge">Mempelai</p>
@@ -183,7 +199,6 @@
           </div>
         </div>
 
-        <!-- Mempelai Pria -->
         <article class="lux-card couple-card reveal reveal-delay-1">
           <div class="profile-arch">
             <div class="profile-arch__inner">
@@ -206,7 +221,6 @@
 
         <div class="couple-connector reveal">&amp;</div>
 
-        <!-- Mempelai Wanita -->
         <article class="lux-card couple-card reveal reveal-delay-1">
           <div class="profile-arch">
             <div class="profile-arch__inner">
@@ -228,14 +242,12 @@
         </article>
       </section>
 
-      <!-- SECTION: Countdown & Save The Date -->
       <section class="section" id="countdown">
         <div class="reveal">
           <p class="section-badge">Save The Date</p>
           <h2 class="section-title">Menuju Hari Bahagia</h2>
           <p class="countdown-date-label" id="countdownDisplayDate"></p>
         </div>
-
         <div class="countdown-grid reveal reveal-delay-1" id="countdownGrid">
           <div class="countdown-item">
             <div class="countdown-value" id="cdDays">00</div>
@@ -254,7 +266,6 @@
             <div class="countdown-label">Detik</div>
           </div>
         </div>
-
         <div class="reveal reveal-delay-2">
           <a class="btn-gold" id="saveCalendarBtn" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -268,7 +279,6 @@
         </div>
       </section>
 
-      <!-- SECTION: Detail Acara -->
       <section class="section" id="acara">
         <div class="reveal">
           <p class="section-badge">Rangkaian</p>
@@ -279,11 +289,9 @@
             </svg>
           </div>
         </div>
-
         <div class="events-stack" id="eventsContainer"></div>
       </section>
 
-      <!-- SECTION: Cerita Cinta -->
       <section class="section" id="story">
         <div class="reveal">
           <p class="section-badge">Perjalanan</p>
@@ -294,11 +302,9 @@
             </svg>
           </div>
         </div>
-
         <div class="timeline reveal reveal-delay-1" id="storyContainer"></div>
       </section>
 
-      <!-- SECTION: Galeri Foto -->
       <section class="section" id="galeri">
         <div class="reveal">
           <p class="section-badge">Momen</p>
@@ -309,22 +315,18 @@
             </svg>
           </div>
         </div>
-
         <div class="gallery-grid reveal reveal-delay-1" id="galleryContainer"></div>
       </section>
 
-      <!-- SECTION: Hadiah / Kado Digital -->
       <section class="section" id="hadiah">
         <div class="reveal">
           <p class="section-badge">Tanda Kasih</p>
           <h2 class="section-title">Kado Digital</h2>
           <p class="section-subtitle" id="giftSubtitle"></p>
         </div>
-
         <div class="gifts-stack reveal reveal-delay-1" id="giftsContainer"></div>
       </section>
 
-      <!-- SECTION: RSVP & Ucapan Doa -->
       <section class="section" id="rsvp">
         <div class="reveal">
           <p class="section-badge">Konfirmasi</p>
@@ -333,20 +335,12 @@
             Mohon konfirmasi kehadiran Anda serta tuliskan doa dan ucapan hangat untuk kedua mempelai.
           </p>
         </div>
-
         <div class="lux-card reveal reveal-delay-1">
           <form class="rsvp-form" id="rsvpForm">
             <div class="form-group">
               <label for="rsvpName">Nama Lengkap</label>
-              <input
-                type="text"
-                id="rsvpName"
-                class="form-control"
-                placeholder="Contoh: Putu Pratama"
-                required
-              />
+              <input type="text" id="rsvpName" class="form-control" placeholder="Contoh: Putu Pratama" required />
             </div>
-
             <div class="form-group">
               <label for="rsvpAttendance">Konfirmasi Kehadiran</label>
               <select id="rsvpAttendance" class="form-control" required>
@@ -354,17 +348,10 @@
                 <option value="Tidak Hadir">Maaf, belum bisa hadir</option>
               </select>
             </div>
-
             <div class="form-group">
               <label for="rsvpMessage">Ucapan &amp; Doa</label>
-              <textarea
-                id="rsvpMessage"
-                class="form-control"
-                placeholder="Tuliskan ucapan & doa restu untuk kedua mempelai..."
-                required
-              ></textarea>
+              <textarea id="rsvpMessage" class="form-control" placeholder="Tuliskan ucapan & doa restu untuk kedua mempelai..." required></textarea>
             </div>
-
             <button type="submit" class="btn-gold">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="22" y1="2" x2="11" y2="13"/>
@@ -373,12 +360,10 @@
               Kirim Ucapan
             </button>
           </form>
-
           <div class="wishes-list" id="wishesList"></div>
         </div>
       </section>
 
-      <!-- SECTION: Penutup -->
       <section class="section" id="penutup">
         <div class="reveal">
           <div class="closing-photo">
@@ -394,14 +379,12 @@
     </main>
   </div>
 
-  <!-- Lightbox Modal Galeri -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
     <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Tutup">&times;</button>
     <img id="lightboxImg" src="" alt="" />
     <p class="lightbox__caption" id="lightboxCaption"></p>
   </div>
 
-  <!-- Floating Bottom Nav Bar -->
   <nav class="floating-nav" id="floatingNav" aria-label="Navigasi Undangan">
     <a href="#opening" data-section="opening">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -440,7 +423,6 @@
     </a>
   </nav>
 
-  <!-- Tombol Toggle Musik Latar -->
   <button type="button" class="music-btn" id="musicBtn" aria-label="Putar atau Hentikan Musik" title="Musik Latar">
     <svg class="music-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M9 18V5l12-2v13"/>
@@ -449,14 +431,21 @@
     </svg>
   </button>
 
-  <!-- Audio Element (digunakan bila audioSrc di config.js diisi) -->
   <audio id="bgAudio" loop preload="none"></audio>
-
-  <!-- Toast Notifikasi -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts -->
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- Nama tamu dari link: ?to=Nama+Tamu -->
+  <script>
+    (function () {
+      var to = new URLSearchParams(window.location.search).get('to');
+      var el = document.getElementById('coverGuestName');
+      if (el) el.textContent = to ? to : 'Tamu Undangan';
+      var rsvp = document.getElementById('rsvpName');
+      if (to && rsvp && !rsvp.value) rsvp.value = to;
+    })();
+  </script>
 </body>
 </html>
