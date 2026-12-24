@@ -177,7 +177,7 @@ const INVITATION_CONFIG = {
   // Jika kosong (""), tombol musik tetap siap dipakai saat file ditambahkan (dengan nada lembut synth fallback).
   music: {
     enabled: true,
-    audioSrc: "",
+    audioSrc: "assets/audio/Ratihkamajaya.mp3",
     volume: 0.45,
   },
 };
