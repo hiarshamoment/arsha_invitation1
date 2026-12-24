@@ -8,7 +8,6 @@
  */
 
 :root {
-  /* Palet Warna Utama (Ivory, Antique Gold & Olive Forest) */
   --bg-page: #ede3d1;
   --bg-ivory: #faf3e6;
   --bg-ivory-soft: #fdf9f1;
@@ -20,24 +19,21 @@
   --gold-dark: #8e6420;
   --gold-muted: rgba(185, 137, 50, 0.35);
 
-  --accent-green: #2c4324;      /* Warna nama panggilan "Made & Ayu" */
+  --accent-green: #2c4324;
   --text-body: #3e3121;
   --text-muted: #6f5d47;
   --text-soft: #8e7b63;
 
-  /* Font */
   --font-script: "Great Vibes", cursive;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Ukuran Bingkai Mobile-First */
   --frame-max-width: 460px;
   --border-radius-card: 18px;
   --shadow-soft: 0 12px 34px rgba(102, 73, 24, 0.12);
   --shadow-frame: 0 24px 60px rgba(64, 43, 14, 0.2);
 }
 
-/* Reset Dasar */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -82,7 +78,7 @@ a {
 }
 
 /* =====================================================================
- *  KANVAS UTAMA (MOBILE-FIRST, RAPI DI DESKTOP)
+ *  KANVAS UTAMA
  * ===================================================================== */
 .app-shell {
   position: relative;
@@ -101,7 +97,6 @@ a {
   overflow: hidden;
 }
 
-/* Bingkai garis emas tipis sekeliling kanvas */
 .frame-outer-border {
   position: fixed;
   top: 0;
@@ -117,7 +112,7 @@ a {
 }
 
 /* =====================================================================
- *  COVER SCREEN (MIRIP PERSIS REFERENSI)
+ *  COVER SCREEN
  * ===================================================================== */
 .cover-screen {
   position: fixed;
@@ -151,10 +146,9 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 16px 14px 18px;
+  padding: 12px 14px 14px;
 }
 
-/* Ornamen Filigree Sudut & Sisi */
 .corner-ornament {
   position: absolute;
   width: 78px;
@@ -168,7 +162,6 @@ a {
 .corner-ornament--tl { top: 8px; left: 8px; }
 .corner-ornament--tr { top: 8px; right: 8px; transform: scaleX(-1); }
 
-/* Garis emas bingkai dalam halaman cover */
 .cover-border-frame {
   position: absolute;
   inset: 9px;
@@ -186,7 +179,6 @@ a {
   border-radius: 7px;
 }
 
-/* Pola batik/filigree tipis kiri & kanan */
 .side-lace {
   position: absolute;
   top: 40%;
@@ -216,7 +208,7 @@ a {
 .cover-hero {
   position: relative;
   z-index: 4;
-  padding-top: 22px;
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -224,9 +216,9 @@ a {
 
 .arch-crest {
   position: relative;
-  width: 112px;
-  height: 44px;
-  margin-bottom: -24px;
+  width: 96px;
+  height: 38px;
+  margin-bottom: -20px;
   z-index: 9;
   color: var(--gold-primary);
   filter: drop-shadow(0 2px 3px rgba(142, 100, 32, 0.22));
@@ -234,9 +226,9 @@ a {
 
 .arch-photo-wrap {
   position: relative;
-  width: 88%;
+  width: 80%;
   aspect-ratio: 1 / 1.03;
-  max-height: 365px;
+  max-height: 34dvh;
   padding: 5px;
   border-radius: 999px 999px 0 0;
   background: linear-gradient(180deg, #d7ae55 0%, #a97b28 60%, #c99c42 100%);
@@ -260,12 +252,11 @@ a {
   object-position: center 22%;
 }
 
-/* Lekukan bawah arch agar cream body naik melengkung seperti referensi */
 .arch-bottom-curve {
   position: relative;
   width: 116%;
-  height: 54px;
-  margin-top: -34px;
+  height: 42px;
+  margin-top: -26px;
   z-index: 5;
   background: var(--bg-ivory);
   background-image: linear-gradient(180deg, rgba(252, 246, 234, 0.96), rgba(250, 243, 230, 0.92));
@@ -277,33 +268,26 @@ a {
     0 -8px 20px rgba(82, 57, 18, 0.08);
 }
 
-/* Bunga Kamboja + Kain Poleng kiri & kanan bawah arch */
 .floral-side {
   position: absolute;
-  width: 108px;
+  width: 88px;
   height: auto;
   pointer-events: none;
   z-index: 8;
-  bottom: -48px;
+  bottom: -38px;
   mix-blend-mode: normal;
   filter: drop-shadow(0 5px 10px rgba(72, 50, 16, 0.14));
 }
 
-.floral-side--left {
-  left: -34px;
-}
-
-.floral-side--right {
-  right: -34px;
-  transform: scaleX(-1);
-}
+.floral-side--left { left: -34px; }
+.floral-side--right { right: -34px; transform: scaleX(-1); }
 
 /* Teks Utama di Cover */
 .cover-content {
   position: relative;
   z-index: 7;
   text-align: center;
-  margin-top: -28px;
+  margin-top: -24px;
   padding: 0 18px;
   display: flex;
   flex-direction: column;
@@ -312,10 +296,10 @@ a {
 
 .cover-subtitle {
   font-family: var(--font-script);
-  font-size: clamp(1.55rem, 6vw, 1.85rem);
+  font-size: clamp(1.35rem, 5.5vw, 1.6rem);
   color: var(--gold-dark);
   line-height: 1.1;
-  margin-bottom: 4px;
+  margin-bottom: 0;
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
@@ -347,37 +331,81 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 10px 0 8px;
+  margin: 4px 0 2px;
   line-height: 0.92;
 }
 
 .cover-name-first,
 .cover-name-second {
   font-family: var(--font-script);
-  font-size: clamp(3.35rem, 13.5vw, 4.15rem);
+  font-size: clamp(2.9rem, 11.5vw, 3.6rem);
   font-weight: 400;
   color: var(--accent-green);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-.cover-name-first {
-  transform: translateX(-18px);
-}
+.cover-name-first { transform: translateX(-18px); }
 
 .cover-amp {
   font-family: var(--font-script);
-  font-size: clamp(2rem, 8vw, 2.45rem);
+  font-size: clamp(1.6rem, 6.5vw, 2rem);
   color: var(--gold-primary);
   line-height: 0.52;
   margin: 2px 0;
   transform: translateX(-4px);
 }
 
-.cover-name-second {
-  transform: translateX(18px);
+.cover-name-second { transform: translateX(18px); }
+
+/* Tanggal di Cover */
+.cover-date {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-body);
+  margin-top: 6px;
+  text-align: center;
 }
 
-/* Nama Lengkap & Orang Tua */
+/* Box Nama Tamu */
+.guest-box {
+  width: min(320px, calc(100% - 24px));
+  margin: 16px auto 16px;
+  padding: 13px 18px;
+  background: rgba(255, 251, 243, 0.72);
+  border: 1px solid rgba(185, 137, 50, 0.65);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.guest-label {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-body);
+  margin: 0;
+}
+
+.guest-name {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  margin: 6px 0 3px;
+  word-break: break-word;
+}
+
+.guest-note {
+  font-size: 0.62rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Nama Lengkap & Orang Tua (tidak dipakai di cover) */
 .cover-fullname-block {
   font-family: var(--font-serif);
   margin: 8px 0 6px;
@@ -418,17 +446,12 @@ a {
   border: none;
   cursor: pointer;
   padding: 0 14px;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
   transition: transform 0.25s ease;
 }
 
-.btn-ornate:hover {
-  transform: translateY(-2px);
-}
-
-.btn-ornate:active {
-  transform: translateY(0);
-}
+.btn-ornate:hover { transform: translateY(-2px); }
+.btn-ornate:active { transform: translateY(0); }
 
 .btn-ornate__cap {
   width: 14px;
@@ -437,16 +460,14 @@ a {
   flex-shrink: 0;
 }
 
-.btn-ornate__cap--right {
-  transform: scaleX(-1);
-}
+.btn-ornate__cap--right { transform: scaleX(-1); }
 
 .btn-ornate__inner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 9px 24px;
+  padding: 8px 22px;
   border: 1.5px solid var(--gold-dark);
   border-radius: 999px;
   background: rgba(252, 246, 234, 0.92);
@@ -455,7 +476,7 @@ a {
     inset 0 0 0 3px rgba(185, 137, 50, 0.5),
     0 6px 16px rgba(102, 73, 24, 0.14);
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-body);
   letter-spacing: 0.02em;
@@ -469,7 +490,6 @@ a {
   flex-shrink: 0;
 }
 
-/* Scroll Hint Bawah Cover */
 .cover-scroll-hint {
   display: flex;
   flex-direction: column;
@@ -491,21 +511,20 @@ a {
   color: var(--gold-dark);
 }
 
-/* Bunga Kamboja Sudut Bawah Cover */
 .floral-corner {
   position: absolute;
   bottom: 4px;
-  width: 96px;
+  width: 72px;
   height: auto;
   pointer-events: none;
   z-index: 5;
+  opacity: 0.85;
   filter: drop-shadow(0 3px 6px rgba(72, 50, 16, 0.12));
 }
 
 .floral-corner--left { left: 4px; }
 .floral-corner--right { right: 4px; transform: scaleX(-1); }
 
-/* Garis Ornamen Bawah */
 .cover-bottom-bar {
   position: absolute;
   left: 14px;
@@ -519,7 +538,7 @@ a {
 }
 
 /* =====================================================================
- *  KONTEN UTAMA UNDANGAN (SETELAH COVER DIBUKA)
+ *  KONTEN UTAMA UNDANGAN
  * ===================================================================== */
 .main-content {
   position: relative;
@@ -570,7 +589,6 @@ a {
   margin: 0 auto 24px;
 }
 
-/* Pemisah Ornamen Emas */
 .ornament-divider {
   display: flex;
   align-items: center;
@@ -599,7 +617,6 @@ a {
   flex-shrink: 0;
 }
 
-/* Kartu Elegan Gold-Border */
 .lux-card {
   background: var(--bg-card);
   border: 1px solid rgba(185, 137, 50, 0.4);
@@ -619,7 +636,6 @@ a {
   pointer-events: none;
 }
 
-/* Tombol Sekunder Elegan */
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -670,9 +686,7 @@ a {
   transform: translateY(-1px);
 }
 
-/* =====================================================================
- *  BAGIAN 1: OPENING & SLOKA
- * ===================================================================== */
+/* Opening & Sloka */
 .opening-greeting {
   font-family: var(--font-script);
   font-size: 2.35rem;
@@ -710,9 +724,7 @@ a {
   letter-spacing: 0.05em;
 }
 
-/* =====================================================================
- *  BAGIAN 2: MEMPELAI (BRIDE & GROOM)
- * ===================================================================== */
+/* Mempelai */
 .couple-card {
   display: flex;
   flex-direction: column;
@@ -807,9 +819,7 @@ a {
   line-height: 1;
 }
 
-/* =====================================================================
- *  BAGIAN 3: COUNTDOWN & SAVE THE DATE
- * ===================================================================== */
+/* Countdown */
 .countdown-date-label {
   font-family: var(--font-serif);
   font-size: 1.15rem;
@@ -850,9 +860,7 @@ a {
   margin-top: 4px;
 }
 
-/* =====================================================================
- *  BAGIAN 4: ACARA (EVENT CARDS)
- * ===================================================================== */
+/* Acara */
 .events-stack {
   display: flex;
   flex-direction: column;
@@ -923,9 +931,7 @@ a {
   margin-bottom: 18px;
 }
 
-/* =====================================================================
- *  BAGIAN 5: CERITA CINTA (TIMELINE)
- * ===================================================================== */
+/* Cerita Cinta */
 .timeline {
   position: relative;
   text-align: left;
@@ -993,9 +999,7 @@ a {
   color: var(--text-muted);
 }
 
-/* =====================================================================
- *  BAGIAN 6: GALERI FOTO + LIGHTBOX
- * ===================================================================== */
+/* Galeri + Lightbox */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1034,7 +1038,6 @@ a {
   transform: scale(1.06);
 }
 
-/* Lightbox Modal */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1085,9 +1088,7 @@ a {
   cursor: pointer;
 }
 
-/* =====================================================================
- *  BAGIAN 7: HADIAH / KADO DIGITAL
- * ===================================================================== */
+/* Kado Digital */
 .gifts-stack {
   display: flex;
   flex-direction: column;
@@ -1137,9 +1138,7 @@ a {
   color: var(--text-body);
 }
 
-/* =====================================================================
- *  BAGIAN 8: RSVP & UCAPAN DOA
- * ===================================================================== */
+/* RSVP & Ucapan */
 .rsvp-form {
   display: flex;
   flex-direction: column;
@@ -1190,13 +1189,8 @@ textarea.form-control {
   scrollbar-color: rgba(185, 137, 50, 0.45) transparent;
 }
 
-.wishes-list::-webkit-scrollbar {
-  width: 5px;
-}
-
-.wishes-list::-webkit-scrollbar-track {
-  background: transparent;
-}
+.wishes-list::-webkit-scrollbar { width: 5px; }
+.wishes-list::-webkit-scrollbar-track { background: transparent; }
 
 .wishes-list::-webkit-scrollbar-thumb {
   background: rgba(185, 137, 50, 0.45);
@@ -1254,9 +1248,7 @@ textarea.form-control {
   color: var(--text-soft);
 }
 
-/* =====================================================================
- *  BAGIAN 9: PENUTUP & FOOTER
- * ===================================================================== */
+/* Penutup */
 .closing-photo {
   width: 148px;
   height: 148px;
@@ -1308,9 +1300,7 @@ textarea.form-control {
   border-top: 1px solid rgba(185, 137, 50, 0.2);
 }
 
-/* =====================================================================
- *  FLOATING NAV BAR & TOMBOL MUSIK
- * ===================================================================== */
+/* Floating Nav & Musik */
 .floating-nav {
   position: fixed;
   bottom: 14px;
@@ -1357,9 +1347,7 @@ textarea.form-control {
   height: 17px;
 }
 
-.floating-nav a:focus {
-  outline: none;
-}
+.floating-nav a:focus { outline: none; }
 
 .floating-nav a:focus-visible {
   outline: 2px solid var(--gold-primary);
@@ -1398,16 +1386,13 @@ textarea.form-control {
   pointer-events: auto;
 }
 
-.music-btn:hover {
-  transform: scale(1.06);
-}
+.music-btn:hover { transform: scale(1.06); }
 
 .music-btn__icon {
   width: 19px;
   height: 19px;
 }
 
-/* Toast Notification */
 .toast {
   position: fixed;
   bottom: 84px;
@@ -1433,18 +1418,28 @@ textarea.form-control {
 }
 
 /* Responsif untuk layar pendek */
-@media (max-height: 700px) {
+@media (max-height: 760px) {
   .arch-photo-wrap {
-    max-height: 270px;
-    width: 78%;
+    width: 72%;
+    max-height: 29dvh;
   }
   .floral-side {
-    width: 122px;
-    bottom: -36px;
+    width: 80px;
+    bottom: -32px;
   }
   .cover-name-first,
   .cover-name-second {
-    font-size: 3rem;
+    font-size: 2.65rem;
+  }
+  .guest-box {
+    margin: 12px auto;
+    padding: 11px 16px;
+  }
+  .guest-name {
+    font-size: 1.15rem;
+  }
+  .floral-corner {
+    display: none;
   }
   .cover-parents {
     margin-bottom: 12px;
